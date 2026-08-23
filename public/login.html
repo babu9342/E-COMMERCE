@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — AuraCommerce</title>
+  <meta name="description" content="Log in or create an account on AuraCommerce to shop premium tech and accessories.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+<body class="login-body">
+
+  <!-- Animated Background Orbs -->
+  <div class="login-orb login-orb-1"></div>
+  <div class="login-orb login-orb-2"></div>
+  <div class="login-orb login-orb-3"></div>
+
+  <!-- Toast -->
+  <div id="toast-container"></div>
+
+  <!-- Back to Home -->
+  <a href="/" class="login-back-btn">
+    <i class="fas fa-arrow-left"></i> Back to Home
+  </a>
+
+  <div class="login-page">
+    <!-- Left Panel — Branding -->
+    <div class="login-left">
+      <div class="login-left-content">
+        <a href="/" class="brand login-brand">
+          <div class="brand-icon"><i class="fas fa-bolt"></i></div>
+          <span>AURA<small style="font-size:0.5em; opacity:0.6; margin-left:4px;">Commerce</small></span>
+        </a>
+        <h2 class="login-left-title">Your Premium<br><span class="gradient-text-login">Tech Universe</span><br>Awaits.</h2>
+        <p class="login-left-desc">Join thousands of tech enthusiasts who shop the best curated collection of premium audio, wearables, and accessories.</p>
+
+        <div class="login-perks">
+          <div class="login-perk">
+            <div class="perk-icon" style="background: linear-gradient(135deg, #6366f1, #06b6d4)">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <div>
+              <div class="perk-title">Secure & Private</div>
+              <div class="perk-desc">JWT auth + encrypted data</div>
+            </div>
+          </div>
+          <div class="login-perk">
+            <div class="perk-icon" style="background: linear-gradient(135deg, #10b981, #06b6d4)">
+              <i class="fas fa-truck"></i>
+            </div>
+            <div>
+              <div class="perk-title">Free Delivery</div>
+              <div class="perk-desc">On orders over $100</div>
+            </div>
+          </div>
+          <div class="login-perk">
+            <div class="perk-icon" style="background: linear-gradient(135deg, #f59e0b, #ec4899)">
+              <i class="fas fa-star"></i>
+            </div>
+            <div>
+              <div class="perk-title">Exclusive Deals</div>
+              <div class="perk-desc">Members-only offers</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="login-testimonial">
+          <div class="lt-stars">★★★★★</div>
+          <p>"AuraCommerce changed how I shop for tech. Absolutely premium experience!"</p>
+          <div class="lt-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #6366f1, #ec4899); width:36px; height:36px; font-size:0.9rem;">J</div>
+            <span>James Liu, Pro Gamer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel — Auth Form -->
+    <div class="login-right">
+      <div class="login-card">
+        <!-- Tab switcher -->
+        <div class="auth-tabs-wrapper">
+          <button class="auth-tab-btn active" id="tab-login-btn" onclick="switchTab('login')">
+            <i class="fas fa-sign-in-alt"></i> Log In
+          </button>
+          <button class="auth-tab-btn" id="tab-register-btn" onclick="switchTab('register')">
+            <i class="fas fa-user-plus"></i> Create Account
+          </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div id="panel-login" class="auth-panel active">
+          <div class="auth-header">
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-subtitle">Sign in to access your account and orders</p>
+          </div>
+
+          <form id="form-login" class="auth-form" novalidate>
+            <div class="form-group">
+              <label for="login-email" class="form-label">
+                <i class="fas fa-envelope"></i> Email Address
+              </label>
+              <input type="email" id="login-email" class="form-input" placeholder="name@example.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="login-password" class="form-label">
+                <i class="fas fa-lock"></i> Password
+              </label>
+              <div class="input-with-toggle">
+                <input type="password" id="login-password" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+                <button type="button" class="toggle-pw" onclick="togglePw('login-password', this)">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary auth-submit-btn" id="btn-login-submit">
+              <i class="fas fa-sign-in-alt"></i> Sign In to AuraCommerce
+            </button>
+
+            <div class="demo-hint">
+              <i class="fas fa-info-circle"></i>
+              Demo Admin: <code>admin@auracommerce.com</code> / <code>admin123</code>
+            </div>
+          </form>
+
+          <p class="auth-switch-text">
+            Don't have an account?
+            <a href="#" onclick="switchTab('register')">Create one free <i class="fas fa-arrow-right"></i></a>
+          </p>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div id="panel-register" class="auth-panel" style="display:none;">
+          <div class="auth-header">
+            <h1 class="auth-title">Join AuraCommerce</h1>
+            <p class="auth-subtitle">Create your free account and start shopping</p>
+          </div>
+
+          <form id="form-register" class="auth-form" novalidate>
+            <div class="form-group">
+              <label for="reg-name" class="form-label">
+                <i class="fas fa-user"></i> Full Name
+              </label>
+              <input type="text" id="reg-name" class="form-input" placeholder="John Doe" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="reg-email" class="form-label">
+                <i class="fas fa-envelope"></i> Email Address
+              </label>
+              <input type="email" id="reg-email" class="form-input" placeholder="name@example.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="reg-password" class="form-label">
+                <i class="fas fa-lock"></i> Password
+              </label>
+              <div class="input-with-toggle">
+                <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required autocomplete="new-password">
+                <button type="button" class="toggle-pw" onclick="togglePw('reg-password', this)">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <div class="pw-strength" id="pw-strength"></div>
+            </div>
+
+            <button type="submit" class="btn-primary auth-submit-btn" id="btn-register-submit">
+              <i class="fas fa-user-plus"></i> Create My Account
+            </button>
+          </form>
+
+          <p class="auth-switch-text">
+            Already have an account?
+            <a href="#" onclick="switchTab('login')">Sign in <i class="fas fa-arrow-right"></i></a>
+          </p>
+        </div>
+
+        <!-- Guest option -->
+        <div class="auth-divider"><span>or</span></div>
+        <a href="/shop" class="btn-secondary auth-guest-btn">
+          <i class="fas fa-store"></i> Continue as Guest
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

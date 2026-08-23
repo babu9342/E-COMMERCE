@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — AuraCommerce | Premium Tech & Accessories</title>
+  <meta name="description" content="Browse the full AuraCommerce catalog — premium audio, wearables, keyboards, and more. Add to cart, checkout, track orders.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Header Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="brand">
+        <div class="brand-icon"><i class="fas fa-bolt"></i></div>
+        <span>AURA<small style="font-size:0.5em; opacity:0.6; margin-left:4px;">SaaS Store</small></span>
+      </a>
+
+      <div class="nav-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="search-input" placeholder="Search catalog (e.g., headphones, smartwatch)...">
+      </div>
+
+      <div class="nav-actions">
+        <!-- Home Link -->
+        <a href="/" class="btn-secondary" style="display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
+          <i class="fas fa-home"></i> Home
+        </a>
+
+        <!-- Admin Dashboard Trigger -->
+        <button id="btn-admin" class="btn-secondary" style="display: none; border-color: var(--primary-glow); background: rgba(99, 102, 241, 0.12);">
+          <i class="fas fa-chart-line" style="color:var(--primary);"></i> Merchant Hub
+        </button>
+
+        <!-- Login Button (shown when not logged in) -->
+        <a href="/login" id="btn-auth" class="btn-secondary" style="display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
+          <i class="fas fa-user-circle"></i> Log In
+        </a>
+
+        <!-- Account Button (shown when logged in) -->
+        <button id="btn-account" class="btn-secondary" style="display: none;">
+          <i class="fas fa-user"></i> Account
+        </button>
+
+        <!-- Shopping Cart Trigger -->
+        <button id="btn-cart" class="btn-icon" title="Shopping Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span id="cart-badge" class="badge" style="display: none;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Shop Hero Banner (compact) -->
+  <section class="shop-banner">
+    <div class="container">
+      <div class="shop-banner-inner">
+        <div class="shop-banner-content">
+          <div class="hero-tag"><i class="fas fa-store"></i> Full Product Catalog</div>
+          <h1 class="shop-banner-title">Discover <span>Premium Tech</span></h1>
+          <p class="shop-banner-desc">From cutting-edge audio to smart wearables — find everything you need for the ultimate setup.</p>
+        </div>
+        <div class="shop-banner-stats">
+          <div class="shop-stat">
+            <span class="shop-stat-num" id="product-count">...</span>
+            <span class="shop-stat-label">Products</span>
+          </div>
+          <div class="shop-stat">
+            <span class="shop-stat-num">4.9★</span>
+            <span class="shop-stat-label">Avg Rating</span>
+          </div>
+          <div class="shop-stat">
+            <span class="shop-stat-num">Free</span>
+            <span class="shop-stat-label">Shipping $100+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <main class="container" id="catalog" style="padding-top: 20px;">
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+      <div class="categories-tabs" id="categories-tabs">
+        <!-- Dynamic Category Tabs loaded by JS -->
+      </div>
+      <div class="sort-wrapper">
+        <label for="sort-select"><i class="fas fa-sort-amount-down"></i> Sort by:</label>
+        <select id="sort-select">
+          <option value="default">Newest Arrivals</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="product-grid">
+      <!-- Dynamic Products loaded by JS -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="brand-icon" style="width:30px; height:30px; font-size:0.9rem;"><i class="fas fa-bolt"></i></div>
+        <span style="font-weight:700; color:var(--text-main);">AuraCommerce Platform</span>
+      </div>
+      <div style="display:flex; gap:24px; color:var(--text-muted); font-size:0.9rem;">
+        <a href="/" style="color:var(--text-muted);">Home</a>
+        <a href="/login" style="color:var(--text-muted);">Account</a>
+      </div>
+      <div>&copy; 2026 AuraCommerce. Premium E-Commerce Platform.</div>
+    </div>
+  </footer>
+
+  <!-- Slide-out Drawers & Overlays -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+
+  <!-- Shopping Cart Drawer -->
+  <aside class="drawer" id="drawer-cart">
+    <div class="drawer-header">
+      <div class="drawer-title"><i class="fas fa-shopping-bag" style="color:var(--primary);"></i> Your Cart</div>
+      <button class="modal-close drawer-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body" id="cart-drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="cart-summary-line">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <div class="cart-summary-line">
+        <span>Est. Shipping & Tax</span>
+        <span>Calculated at checkout</span>
+      </div>
+      <div class="cart-summary-line total">
+        <span>Total</span>
+        <span id="cart-total" style="color:var(--accent-cyan);">$0.00</span>
+      </div>
+      <button class="btn-primary" id="btn-checkout-trigger" style="width:100%; margin-top:16px; justify-content:center; padding:14px;">
+        Proceed to Checkout <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Account Drawer -->
+  <aside class="drawer" id="drawer-account">
+    <div class="drawer-header">
+      <div class="drawer-title"><i class="fas fa-user-circle" style="color:var(--accent-cyan);"></i> User Profile</div>
+      <button class="modal-close drawer-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="drawer-body" id="account-drawer-content"></div>
+    <div class="drawer-footer">
+      <button class="btn-secondary" id="btn-logout" style="width:100%; justify-content:center; color:var(--accent-rose);">
+        <i class="fas fa-sign-out-alt"></i> Log Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Quick View Product Modal -->
+  <div class="modal-overlay" id="modal-quickview">
+    <div class="modal-card">
+      <button class="modal-close"><i class="fas fa-times"></i></button>
+      <div id="quickview-content"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="modal-checkout">
+    <div class="modal-card" style="max-width:540px;">
+      <button class="modal-close"><i class="fas fa-times"></i></button>
+      <h2 style="margin-bottom:20px; font-size:1.5rem;"><i class="fas fa-credit-card" style="color:var(--accent-emerald);"></i> Order Checkout</h2>
+      <form id="checkout-form">
+        <div style="margin-bottom:14px;">
+          <label style="display:block; margin-bottom:6px; color:var(--text-muted); font-size:0.88rem;">Customer Name</label>
+          <input type="text" id="chk-name" required placeholder="Jane Smith" style="width:100%;">
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block; margin-bottom:6px; color:var(--text-muted); font-size:0.88rem;">Email Address</label>
+          <input type="email" id="chk-email" required placeholder="jane@example.com" style="width:100%;">
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block; margin-bottom:6px; color:var(--text-muted); font-size:0.88rem;">Shipping Address</label>
+          <textarea id="chk-address" required placeholder="123 Tech Boulevard, San Francisco, CA" style="width:100%; height:80px;"></textarea>
+        </div>
+        <div style="margin-bottom:24px;">
+          <label style="display:block; margin-bottom:6px; color:var(--text-muted); font-size:0.88rem;">Payment Method</label>
+          <select id="chk-payment" style="width:100%;">
+            <option value="Credit Card">Credit / Debit Card (Visa, Mastercard, Amex)</option>
+            <option value="Apple Pay">Apple Pay / Google Pay</option>
+            <option value="UPI / Wire">Instant UPI / Bank Transfer</option>
+            <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary" id="btn-submit-order" style="width:100%; justify-content:center; padding:14px; font-size:1.05rem;">
+          Complete Order & Pay
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Invoice / Success Modal -->
+  <div class="modal-overlay" id="modal-invoice">
+    <div class="modal-card">
+      <button class="modal-close"><i class="fas fa-times"></i></button>
+      <div id="invoice-content"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
